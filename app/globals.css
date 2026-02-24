@@ -1,0 +1,194 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+    --radius: 0.5rem;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+  }
+
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  /* Spark 品牌按钮样式 */
+  .btn-spark {
+    @apply relative overflow-hidden px-6 py-3 font-semibold text-white rounded-xl transition-all duration-300;
+    background: linear-gradient(135deg, #FF006E 0%, #FB5607 100%);
+  }
+  
+  .btn-spark:hover {
+    @apply shadow-spark-lg transform scale-[1.02];
+  }
+  
+  .btn-spark:active {
+    @apply transform scale-[0.98];
+  }
+
+  .btn-spark-cool {
+    @apply relative overflow-hidden px-6 py-3 font-semibold text-white rounded-xl transition-all duration-300;
+    background: linear-gradient(135deg, #8338EC 0%, #3A86FF 100%);
+  }
+  
+  .btn-spark-cool:hover {
+    @apply shadow-glow-purple transform scale-[1.02];
+  }
+
+  /* 渐变文字效果 */
+  .text-gradient-hot {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #FF006E 0%, #FB5607 100%);
+  }
+  
+  .text-gradient-cool {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #8338EC 0%, #3A86FF 100%);
+  }
+  
+  .text-gradient-neon {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #06FFA5 0%, #3A86FF 100%);
+  }
+
+  /* 卡片样式 */
+  .card-spark {
+    @apply bg-white rounded-2xl shadow-spark transition-all duration-300;
+  }
+  
+  .card-spark:hover {
+    @apply shadow-spark-lg transform -translate-y-1;
+  }
+
+  /* 标签样式 */
+  .tag-spark {
+    @apply inline-flex items-center px-3 py-1 text-sm font-medium rounded-full;
+    background: rgba(255, 0, 110, 0.1);
+    color: #FF006E;
+  }
+  
+  .tag-spark-cool {
+    @apply inline-flex items-center px-3 py-1 text-sm font-medium rounded-full;
+    background: rgba(131, 56, 236, 0.1);
+    color: #8338EC;
+  }
+
+  /* 输入框样式 */
+  .input-spark {
+    @apply w-full px-4 py-3 bg-white border-2 border-gray-100 rounded-xl transition-all duration-300 focus:outline-none focus:border-spark-primary focus:ring-2 focus:ring-spark-primary/20;
+  }
+
+  /* 导航栏样式 */
+  .nav-spark {
+    @apply fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-white/80 border-b border-gray-100/50;
+  }
+
+  /* 玻璃态效果 */
+  .glass {
+    @apply backdrop-blur-xl bg-white/70 border border-white/20;
+  }
+  
+  .glass-dark {
+    @apply backdrop-blur-xl bg-black/30 border border-white/10;
+  }
+}
+
+@layer utilities {
+  /* 隐藏滚动条 */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* 文字截断 */
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* 渐变边框 */
+  .border-gradient {
+    position: relative;
+    background: white;
+    border-radius: 1rem;
+  }
+  
+  .border-gradient::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: calc(1rem + 2px);
+    background: linear-gradient(135deg, #FF006E 0%, #FB5607 100%);
+    z-index: -1;
+  }
+}
